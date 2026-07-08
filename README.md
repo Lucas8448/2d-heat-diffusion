@@ -1,5 +1,11 @@
 # 2D Heat Diffusion
 
+## Demo
+
+![Four-frame heat diffusion montage showing injected heat spreading over time](assets/demo.png)
+
+Frames show the same simulation at t=0, 25%, 50%, and 100% after injecting heat into the plate.
+
 A real-time solver for the **2D heat equation** on a steel plate, rendered with [`macroquad`](https://github.com/not-fl3/macroquad).
 
 It uses an explicit finite-difference scheme to propagate temperature across a grid and visualizes the field with a black-body-style colormap, so you can watch heat conduct, diffuse, and equilibrate live.
