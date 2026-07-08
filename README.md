@@ -1,0 +1,29 @@
+# 2D Heat Diffusion
+
+A real-time solver for the **2D heat equation** on a steel plate, rendered with [`macroquad`](https://github.com/not-fl3/macroquad).
+
+It uses an explicit finite-difference scheme to propagate temperature across a grid and visualizes the field with a black-body-style colormap, so you can watch heat conduct, diffuse, and equilibrate live.
+
+## The math
+
+The heat equation in two dimensions:
+
+\[
+\frac{\partial u}{\partial t} = \kappa \nabla^2 u = \kappa \left( \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} \right)
+\]
+
+Discretized with forward Euler in time and central differences in space:
+
+\[
+u_{i,j}^{t+1} = u_{i,j}^{t} + \alpha \left( u_{i+1,j} + u_{i-1,j} + u_{i,j+1} + u_{i,j-1} - 4 u_{i,j} \right), \quad \alpha = \frac{\kappa \, \Delta t}{\Delta x^2}
+\]
+
+where \(\kappa\) is the thermal diffusivity of steel (\(\approx 1.18 \times 10^{-5}\,\text{m}^2/\text{s}\)).
+
+## Run it
+
+```bash
+cargo run --release
+```
+
+Click/drag to inject heat sources and watch them spread.
