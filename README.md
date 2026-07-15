@@ -33,3 +33,9 @@ cargo run --release
 ```
 
 Click/drag to inject heat sources and watch them spread.
+
+## Stability and limits
+
+The solver uses an explicit finite-difference step with \(\alpha = 0.059\), below the 2D stability limit of \(0.25\). It is fast enough for the fixed 200x100 demo grid, but it is not an adaptive, implicit, or physically calibrated solver.
+
+License: MIT.
